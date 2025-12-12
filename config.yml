@@ -1,0 +1,61 @@
+---
+# config.yaml
+# --- IMAP-Zugangsdaten (Quell-E-Mail) ---
+imap_server: 'smtp.domain.public'
+email_address: 'user@domain.public'
+email_password: '{{ pbs_token_secret }}'
+
+# --- SMTP-Details (Für Benachrichtigung ohne AUTH) ---
+smtp_server: 'smtp.domain.public'
+smtp_port: 25
+notification_email_to: 'user@domain.public'
+notification_email_from: 'daily-validator.senderdomain.public'
+
+# --- Ordner-Konfiguration ---
+inbox_folder: 'INBOX'
+target_folder: 'processed' # WICHTIG: Sicherstellen, dass dieser Ordner existiert! Ordner mit spezialzeichen und leerzeichen wurden nicht gprüft
+
+# --- Logging & Debugging ---
+# Aktiviert das ausführliche Logging in eine Datei
+debug_logging: true
+# Pfad zur Log-Datei
+log_file: 'mail_monitor.log'
+# Hängt die Log-Datei an die Benachrichtigungs-E-Mail an
+attach_log: true
+
+# --- Liste der täglich erwarteten E-Mails ---
+# Für body_must_contain: Verwenden Sie '--kein bodymatch--' (oder lassen Sie es weg), 
+# wenn der Inhalt nicht geprüft werden soll.
+expected_emails:
+  - id: 'Backup Job 001'
+    description: 'Backup Job 001'
+    sender_contains: 'server1.backupsoftware@domain.public'
+    subject_contains: 'Server1: backup successful'
+    body_must_contain: 'Job 001'
+    expected_by_time: '22:00'
+    required: true # (Dieser Eintrag ist optional, da Standard = true)
+
+  - id: 'Backup Job 002'
+    description: 'Backup Job 002'
+    sender_contains: 'server1.backupsoftware@domain.public'
+    subject_contains: 'Server1: backup successful'
+    body_must_contain: 'Job 002'
+    expected_by_time: '22:00'
+    required: true # (Dieser Eintrag ist optional, da Standard = true)
+
+  - id: 'Daily WSUS Updates'
+    description: 'Daily WSUS Updates'
+    sender_contains: 'server19.wsus@domain.public'
+    subject_contains: 'New Update'
+    body_must_contain: '--kein bodymatch--'
+    expected_by_time: '07:00'
+    required: true # (Dieser Eintrag ist optional, da Standard = true)
+
+  - id: 'Network Config Backup'
+    description: 'Network Config Backup'
+    sender_contains: 'server25.rancid@domain.public'
+    subject_contains: 'Configuration Backup successful'
+    body_must_contain: 'comware'
+    expected_by_time: '05:00'
+    required: false # (Dieser Eintrag ist optional, da Standard = true)
+
