@@ -3,7 +3,7 @@
 # --- IMAP-Zugangsdaten (Quell-E-Mail) ---
 imap_server: 'smtp.domain.public'
 email_address: 'user@domain.public'
-email_password: '{{ pbs_token_secret }}'
+email_password: '---enter---your---password--here---'
 
 # --- SMTP-Details (Für Benachrichtigung ohne AUTH) ---
 smtp_server: 'smtp.domain.public'
